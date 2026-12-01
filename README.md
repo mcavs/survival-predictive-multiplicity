@@ -21,7 +21,7 @@ In predictive maintenance, survival models with nearly identical aggregate perfo
 
 ### Multiplicity Surface Across Continuous Tolerances
 
-![Predictive Multiplicity Heatmap](heatmap.png)
+![Predictive Multiplicity Heatmap](figures/heatmap.png)
 
 ### Summary at $\epsilon = 0.05$ and $\delta = 0.05$
 
@@ -36,26 +36,24 @@ In predictive maintenance, survival models with nearly identical aggregate perfo
 
 ## Repository Structure
 
-- `task.R` — Survival task construction (`mlr3proba`) supporting CMAPSS, SCANIA, and NASA formats.
-- `data_split.R` — Stratified 80/20 train-test partitioning.
-- `modeling.R` — Random Survival Forest (`rfsrc`) training and evaluation pipeline.
-- `batch_train_runner.R` — 22,500-configuration hyperparameter grid runner with checkpointing.
-- `pms_on_crank.R` — Calculation of survival ambiguity, discrepancy, and obscurity.
-- `reproduce_results.R` — Reproduces all tables and `heatmap.png` from the trained model outputs.
-- `train_*.csv` — Preprocessed benchmark datasets (`FD001`–`FD004`, `scania`, `bearing`).
+- `data/` — Preprocessed benchmark datasets (`train_FD001.csv`–`train_FD004.csv`, `train_scania.csv`, `train_bearing.csv`).
+- `R/` — Modular R scripts for task creation (`task.R`), data splitting (`data_split.R`), RSF modeling (`modeling.R`), grid training (`batch_train_runner.R`), and multiplicity metrics (`pms_on_crank.R`).
+- `results/` — Trained 22,500-configuration RSF outputs (`perf_*_rfsrc.rds`, `crank_*_rfsrc.rds`, `resp_*_rfsrc.rds`).
+- `figures/` — Generated visualizations (`heatmap.png`).
+- `reproduce_results.R` — Reproduces all tables and `figures/heatmap.png` from `results/`.
 
 ## Reproducing the Results
 
 1. Install the required R packages:
    ```r
-   source("install_packages.R")
+   source("R/install_packages.R")
    ```
-2. Run the full reproduction script to generate tables and `heatmap.png`:
+2. Run the full reproduction script to generate tables and `figures/heatmap.png`:
    ```bash
    Rscript reproduce_results.R
    ```
 3. To re-train the 22,500-configuration grid from scratch for any dataset:
    ```r
-   source("batch_train_runner.R")
+   source("R/batch_train_runner.R")
    run_experiment("FD001", "rfsrc")
    ```

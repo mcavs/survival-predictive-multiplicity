@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
   library(grid)
 })
 
-source("pms_on_crank.R")
+source("R/pms_on_crank.R")
 
 datasets <- c("FD001", "FD002", "FD003", "FD004", "scania", "bearing")
 labels   <- c("FD001", "FD002", "FD003", "FD004", "SCANIA", "NASA")
@@ -18,7 +18,7 @@ cat("=== Table 3: Rashomon Set Size and C-index Range ===\n")
 eps_vals <- c(0.01, 0.05, 0.10)
 for (idx in seq_along(datasets)) {
   d <- datasets[idx]
-  perf <- readRDS(sprintf("perf_%s_rfsrc.rds", d))
+  perf <- readRDS(sprintf("results/perf_%s_rfsrc.rds", d))
   best_c <- max(perf$cindex, na.rm = TRUE)
   for (eps in eps_vals) {
     rash_ids <- which(perf$cindex > (best_c - eps))
@@ -33,8 +33,8 @@ cat("\n=== Table 4: Predictive Multiplicity Metrics ===\n")
 delta_vals <- c(0.01, 0.05, 0.10)
 for (idx in seq_along(datasets)) {
   d <- datasets[idx]
-  perf <- readRDS(sprintf("perf_%s_rfsrc.rds", d))
-  crank <- readRDS(sprintf("crank_%s_rfsrc.rds", d))
+  perf <- readRDS(sprintf("results/perf_%s_rfsrc.rds", d))
+  crank <- readRDS(sprintf("results/crank_%s_rfsrc.rds", d))
   for (eps in eps_vals) {
     for (del in delta_vals) {
       res <- calculate_pms_on_crank(crank, perf, eps, del)
@@ -52,8 +52,8 @@ all_rows <- list()
 for (idx in seq_along(datasets)) {
   d <- datasets[idx]
   lbl <- labels[idx]
-  perf <- readRDS(sprintf("perf_%s_rfsrc.rds", d))
-  crank <- readRDS(sprintf("crank_%s_rfsrc.rds", d))
+  perf <- readRDS(sprintf("results/perf_%s_rfsrc.rds", d))
+  crank <- readRDS(sprintf("results/crank_%s_rfsrc.rds", d))
   for (rp in rash_par_values) {
     for (th in thres_values) {
       res <- calculate_pms_on_crank(crank, perf, rp, th)
@@ -97,5 +97,5 @@ p <- ggplot(df_long, aes(x = rash_par, y = thres, fill = pm_values)) +
   scale_x_continuous(breaks = c(0.1, 0.3, 0.5)) +
   scale_y_continuous(breaks = c(0, 0.25, 0.5))
 
-ggsave("heatmap.png", plot = p, width = 14, height = 7.5, dpi = 300, bg = "white")
-cat("\nSaved heatmap.png successfully!\n")
+ggsave("figures/heatmap.png", plot = p, width = 14, height = 7.5, dpi = 300, bg = "white")
+cat("\nSaved figures/heatmap.png successfully!\n")

@@ -8,6 +8,8 @@ In predictive maintenance, survival models with nearly identical aggregate perfo
 
 ## Benchmark Datasets
 
+The table below summarizes the six industrial predictive maintenance datasets evaluated in this study, covering turbofan engine degradation (`FD001`–`FD004`), heavy-duty truck fleet reliability (`SCANIA`), and rotating machinery vibration diagnostics (`NASA`), across varying feature dimensions and censoring rates.
+
 | Dataset | Application Domain | Features ($P$) | Censoring (%) | Max Time ($T_{\max}$) |
 | :--- | :--- | :---: | :---: | :---: |
 | `FD001` | Turbofan Engine | 16 | 17.0% | 250.0 |
@@ -21,9 +23,13 @@ In predictive maintenance, survival models with nearly identical aggregate perfo
 
 ### Multiplicity Surface Across Continuous Tolerances
 
+The heatmap below visualizes survival ambiguity, discrepancy, and obscurity across continuous Rashomon tolerances ($\epsilon \in [0.01, 0.50]$) and conflict thresholds ($\delta \in [0, 0.50]$). Darker tones indicate severe model disagreement (values near 1), while lighter tones denote consensus (values near 0). Ambiguity expands rapidly as $\epsilon$ widens, whereas obscurity remains substantially lower, showing that extreme conflicts are driven by specific subsets within the Rashomon set.
+
 ![Predictive Multiplicity Heatmap](figures/heatmap.png)
 
 ### Summary at $\epsilon = 0.05$ and $\delta = 0.05$
+
+The table below reports peak RSF discrimination ($C$-index) alongside the three multiplicity metrics at a representative operating slice ($\epsilon = 0.05, \delta = 0.05$). Across nearly all benchmarks, ambiguity reaches $0.85$–$1.00$, demonstrating that even near-optimal survival models frequently disagree on individual asset risk.
 
 | Dataset | Best $C$-index | Ambiguity ($A$) | Discrepancy ($D$) | Obscurity ($O$) |
 | :--- | :---: | :---: | :---: | :---: |
